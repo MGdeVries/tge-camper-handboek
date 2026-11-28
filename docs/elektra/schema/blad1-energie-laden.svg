@@ -20,7 +20,7 @@
 <use href="#pvp" x="1120" y="60"/>
 <use href="#pvp" x="1200" y="60"/>
 <use href="#pvp" x="1280" y="60"/>
-<path d="M1110 85H1120" class="n"/><path d="M1190 85H1200" class="n"/>
+<path d="M1110 85H1120" class="n"/><path d="M1270 85H1280" class="n"/>
 <path d="M1075 60V40H1420" class="p"/>
 <path d="M1155 110V125H1400" class="n"/>
 <path d="M1235 60V40" class="p"/><path d="M1315 110V125" class="n"/>
