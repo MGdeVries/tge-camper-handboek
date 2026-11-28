@@ -56,7 +56,7 @@ Klik een niveau open om naar het detail te gaan.
     | EL-231 | CORE PRO | 8–32 V, 3–6 W, 8 relais, 4 tankingangen, 4× DS18B20, 8 ingangen, 2× MultiCom | [pekaway.de](https://pekaway.de/products/core-pro) |
     | EL-232 | IN-OUT-X PRO | 8 ingangen, 8 relais (3× 16 A, 3× 10 A, 2× 40 A), voeding 5 A | [pekaway.de](https://pekaway.de/products/in-out-x-pro) |
     | EL-233 | Dimmy PRO (2×) | 8 kanalen RGBW, MultiCom. Ledstrips 30 A per kanaal, max 40 A. | [pekaway.de](https://pekaway.de/products/dimmy-pro) |
-    | EL-234 | Touchdisplay Pro | Display met CORE PRO RJ45-adapter | [pekaway.de](https://pekaway.de/products/pekaway-touchdisplay) |
+    | EL-234 | Touchdisplay Pro + CORE PRO RJ45 Display Adapter | Adapter: UART, OneWire (DS18B20) en LIN-BUS (CI-Bus, bijv. Truma). Uitgang 5 V max 500 mA (JST), 3,3 V max 20 mA (WAGO). Ingang RJ45 3,3 V / 10–12 V. Specsheet v1.0, 25-06-2025. | [pekaway.de](https://pekaway.de/products/pekaway-touchdisplay) |
     | EL-235 | Touchdisplay Surface-Mount Case | Montagebehuizing | [pekaway.de](https://pekaway.de/products/pekaway-touchdisplay-surface-mount-case) |
     | EL-236 | LTE Bridge 4G+ | Met accu (tot 24 uur reserve), GPS, USB-C 5 V/3 A voeding | [pekaway.de](https://pekaway.de/products/van-pi-iot-bridge-2g) |
     | EL-237 | Inprojal 4-voudige taster 30420 (3×) | 12 V/24 V, inclusief frame | [pekaway.de](https://pekaway.de/products/inprojal-4-fach-taster-30420-12-24v-inklusive-rahmen) |
