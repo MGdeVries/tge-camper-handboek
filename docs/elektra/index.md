@@ -23,6 +23,8 @@ Victron-stijl: **rood** plus, **zwart** min, **blauw gestippeld** data/stuursign
 ## Verder lezen
 - [Aansluiten op het voertuig – conform VW-opbouwrichtlijn](voertuigaansluiting.md)
 - [Componentenlijst](componentenlijst.md)
+- [Verbruik per seizoen](verbruik-seizoenen.md)
+- [Zekeringbezetting per kast](zekeringbezetting.md)
 - [Zekeringen rev A – mapping tool](zekeringkast-rev-a.md)
 - [Zekeringen rev B – voorstel op basis van echte stromen](zekeringen-rev-b.md)
 - [Pekaway-specificaties](pekaway-specs.md)
