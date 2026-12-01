@@ -52,6 +52,8 @@ Consequentie: houd de startaccu boven de drempel (12,4 V of 12,8 V, afhankelijk 
 
 ### Verbruikers per seizoen
 
+Lichte kleur = overdag, donkere kleur = 's nachts.
+
 <div class="chart-wrap tall"><canvas id="deviceChart"></canvas></div>
 
 ### Zomer energiebalans
@@ -69,15 +71,30 @@ Consequentie: houd de startaccu boven de drempel (12,4 V of 12,8 V, afhankelijk 
             datasets: [{ label: 'Wh per 24 uur', data: [1950, 2050, 2200, 5880, 2040], backgroundColor: [teal, grey, amber, coral, blue] }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
                scales: { x: axis, y: { ...axis, beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } } } } });
+  const lichte = { Lente: '#9FE1CB', Herfst: '#D3D1C7', Zomer: '#FAC775', Winter: '#85B7EB' };
+  const donker = { Lente: '#0F6E56', Herfst: '#444441', Zomer: '#854F0B', Winter: '#0C447C' };
+  const D = {
+    Lente:  [470,0,0,100,60,0,0,0,12,12,12,180,300,25,0.5],
+    Herfst: [470,0,0,100,60,0,0,0,12,12,12,180,300,25,0.5],
+    Zomer:  [670,0,0,100,60,0,0,0,12,12,12,180,300,25,0.5],
+    Winter: [400,50,0,150,60,0,0,0,12,0,12,180,300,25,0.5]
+  };
+  const N = {
+    Lente:  [330,0,0,0,0,100,50,100,0,0,0,180,0,25,0.5],
+    Herfst: [330,0,100,0,0,100,50,100,0,0,0,180,0,25,0.5],
+    Zomer:  [330,0,0,0,0,50,50,200,0,0,0,180,0,25,0.5],
+    Winter: [200,50,250,0,0,100,50,0,0,0,0,180,0,25,0.5]
+  };
+  const seasonen = ['Lente', 'Herfst', 'Zomer', 'Winter'];
+  const datasets = [];
+  seasonen.forEach(s => {
+    datasets.push({ label: s + ' overdag', data: D[s], stack: s, backgroundColor: lichte[s] });
+    datasets.push({ label: s + ' \'s nachts', data: N[s], stack: s, backgroundColor: donker[s] });
+  });
   draw('deviceChart', { type: 'bar',
-    data: { labels: ['Koelkast','Baltica','Air 2D','Starlink','Laptop','Verlichting','Domes','MaxxFan Deluxe','Dome badkamer','Dome keuken','Ogo','Dashcam','Waterkoker','Telefoons','Ablemail (basis)'],
-            datasets: [
-              { label: 'Lente', data: [800,0,0,100,60,100,50,100,12,12,12,360,300,50,1], backgroundColor: teal },
-              { label: 'Herfst', data: [800,0,100,100,60,100,50,100,12,12,12,360,300,50,1], backgroundColor: grey },
-              { label: 'Zomer', data: [1000,0,0,100,60,50,50,200,12,12,12,360,300,50,1], backgroundColor: amber },
-              { label: 'Winter (vorst)', data: [600,100,250,150,60,100,50,0,12,0,12,360,300,50,1], backgroundColor: blue }] },
+    data: { labels: ['Koelkast','Baltica','Air 2D','Starlink','Laptop','Verlichting','Domes','MaxxFan Deluxe','Dome badkamer','Dome keuken','Ogo','Dashcam','Waterkoker','Telefoons','Ablemail (basis)'], datasets: datasets },
     options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y',
-               scales: { x: { beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } }, y: axis } } });
+               scales: { x: { stacked: true, beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } }, y: { stacked: true, ...axis } } } });
   draw('balanceChart', { type: 'bar',
     data: { labels: ['Zonopbrengst', 'Basisverbruik', 'Inductie', 'Slow cooker'],
             datasets: [{ label: 'Wh per zomerdag', data: [3500, 2200, 1900, 1800], backgroundColor: [amber, grey, coral, coral] }] },
