@@ -17,15 +17,17 @@ Schattingen per 24 uur in **Wh**, 24V-kant, tenzij anders vermeld. Winter is het
 | Verlichting | N, 100 | N, 100 | N, 50 | N, 100 |
 | Domes (2 × 2 A) | N, 50 | N, 50 | N, 50 | N, 50 |
 | MaxxFan Deluxe (12V, 20 W) | N, 100 | N, 100 | N, 200 | – (dicht) |
+| MaxxFan Dome FAN badkamer (24 W, 30 min bij douchen) | D, 12 | D, 12 | D, 12 | D, 12 |
+| MaxxFan Dome FAN keuken (24 W, 30 min bij koken) | D, 12 | D, 12 | D, 12 | – (niet in de winter) |
 | Ogo (8× 45 s per dag) | D, 12 | D, 12 | D, 12 | D, 12 |
 | Dashcam (15 W, 24 u) | D+N, 360 | D+N, 360 | D+N, 360 | D+N, 360 |
 | Waterkoker (3× per dag) | D, 300 | D, 300 | D, 300 | D, 300 |
 | Telefoons / USB | D+N, 50 | D+N, 50 | D+N, 50 | D+N, 50 |
 | Ablemail AMT12-2, basisverbruik | D+N, 1 | D+N, 1 | D+N, 1 | D+N, 1 |
 | Ablemail, pulsen bij lage startaccu | onbekend | onbekend | onbekend | onbekend |
-| **Totaal per 24 uur** | **ca. 1930** | **ca. 2030** | **ca. 2180** | **ca. 2030** |
+| **Totaal per 24 uur** | **ca. 1950** | **ca. 2050** | **ca. 2200** | **ca. 2040** |
 
-Lente en herfst zijn schattingen. Lente heeft geen verwarming en een zonnigere dag. Herfst heeft een beperkte Air 2D 's nachts.
+De dome-ventilatoren draaien elk 30 minuten per dag: de badkamer bij douchen, ook in de winter, en de keuken bij koken, niet in de winter. Lente en herfst zijn schattingen. Lente heeft geen verwarming en een zonnigere dag. Herfst heeft een beperkte Air 2D 's nachts.
 
 Inductie (ca. 1900 Wh DC, 50 minuten per dag) en slow cooker (ca. 1800 Wh DC, 8 uur) staan niet in het totaal. Inductie geldt alleen in de zomer, dagelijks. De slow cooker vooral op ritdagen.
 
@@ -64,18 +66,18 @@ Consequentie: houd de startaccu boven de drempel (12,4 V of 12,8 V, afhankelijk 
   function draw(id, cfg) { const el = document.getElementById(id); if (el) new Chart(el, cfg); }
   draw('seasonChart', { type: 'bar',
     data: { labels: ['Lente', 'Herfst', 'Zomer basis', 'Zomer met koken', 'Winter (vorst)'],
-            datasets: [{ label: 'Wh per 24 uur', data: [1930, 2030, 2180, 5880, 2030], backgroundColor: [teal, grey, amber, coral, blue] }] },
+            datasets: [{ label: 'Wh per 24 uur', data: [1950, 2050, 2200, 5880, 2040], backgroundColor: [teal, grey, amber, coral, blue] }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
                scales: { x: axis, y: { ...axis, beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } } } } });
   draw('deviceChart', { type: 'bar',
-    data: { labels: ['Koelkast','Baltica','Air 2D','Starlink','Laptop','Verlichting','Domes','MaxxFan','Ogo','Dashcam','Waterkoker','Telefoons','Ablemail'],
-            datasets: [{ label: 'Zomer', data: [1000,0,0,100,60,50,50,200,12,360,300,50,1], backgroundColor: teal },
-                       { label: 'Winter (vorst)', data: [600,100,250,150,60,100,50,0,12,360,300,50,1], backgroundColor: blue }] },
+    data: { labels: ['Koelkast','Baltica','Air 2D','Starlink','Laptop','Verlichting','Domes','MaxxFan','Dome-fans','Ogo','Dashcam','Waterkoker','Telefoons','Ablemail'],
+            datasets: [{ label: 'Zomer', data: [1000,0,0,100,60,50,50,200,24,12,360,300,50,1], backgroundColor: teal },
+                       { label: 'Winter (vorst)', data: [600,100,250,150,60,100,50,0,12,12,360,300,50,1], backgroundColor: blue }] },
     options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y',
                scales: { x: { beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } }, y: axis } } });
   draw('balanceChart', { type: 'bar',
     data: { labels: ['Zonopbrengst', 'Basisverbruik', 'Inductie', 'Slow cooker'],
-            datasets: [{ label: 'Wh per zomerdag', data: [3500, 2180, 1900, 1800], backgroundColor: [amber, grey, coral, coral] }] },
+            datasets: [{ label: 'Wh per zomerdag', data: [3500, 2200, 1900, 1800], backgroundColor: [amber, grey, coral, coral] }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
                scales: { x: axis, y: { ...axis, beginAtZero: true, title: { display: true, text: 'Wh per zomerdag' } } } } });
 })();
