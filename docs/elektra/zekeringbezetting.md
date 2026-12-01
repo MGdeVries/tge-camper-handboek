@@ -40,7 +40,7 @@ Berekening van de bezetting van de zekeringkasten, op basis van de verbruiken ui
 
 ### Kast 3 (301–306, mini boven de bestuurdersdeur)
 
-- Dashcam (15 W, 24 uur), Ablemail-invoer (36 W), één spare.
+- Dashcam (15 W, 24 uur, 360 Wh per dag), Ablemail-invoer (36 W), één spare.
 
 ## Tijdschema van de inverter
 

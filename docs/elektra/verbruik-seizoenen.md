@@ -1,30 +1,46 @@
 # Verbruik per seizoen
 
-Schattingen per 24 uur, 24V-kant, tenzij anders vermeld. Winter is het vorstseizoen. D = overdag, N = 's nachts, D+N = beide.
+Schattingen per 24 uur in **Wh**, 24V-kant, tenzij anders vermeld. Winter is het vorstseizoen. D = overdag, N = 's nachts, D+N = beide.
 
 !!! note "Status"
     Dit zijn berekende schattingen. Ze worden vervangen door meetwaarden (Victron SmartShunt of BMV, een week per seizoen) zodra die er zijn.
 
 ## Overzicht per verbruiker
 
-| Verbruiker | Voorjaar / herfst | Zomer | Winter (vorst) |
-|---|---|---|---|
-| Koelkast Vitrifrigo (70 W, nachtmodus) | D+N, 1,0 kWh (N 0,33) | D+N, 1,0 kWh (N 0,33) | D+N, 0,6 kWh |
-| Baltica (vloer, water, HHA, pulsen) | – | – | D+N, 0,1 kWh |
-| Air 2D (laag/hoog) | N, 0,1 kWh | – | N, 0,15–0,35 kWh |
-| Starlink Mini (2–3 u) | D, 0,1 kWh | D, 0,1 kWh | D, 0,15 kWh |
-| Laptop (60 W laden, 57 Wh accu) | D, 0,06 kWh | D, 0,06 kWh | D, 0,06 kWh |
-| Verlichting | N, 0,1 kWh | N, 0,05 kWh | N, 0,1 kWh |
-| Domes (2 × 2 A) | N, 0,05 kWh | N, 0,05 kWh | N, 0,05 kWh |
-| MaxxFan Deluxe (12V, 20 W) | N, 0,1 kWh | N, 0,2 kWh | – (dicht) |
-| Ogo (8× 45 s per dag) | D, 0,012 kWh | D, 0,012 kWh | D, 0,012 kWh |
-| Dashcam (15 W) | D+N, 0,36 kWh | D+N, 0,36 kWh | D+N, 0,36 kWh |
-| Ablemail (36 W in, 4 u) | D+N, 0,14 kWh | D+N, 0,14 kWh | D+N, 0,14 kWh |
-| Telefoons / USB | D+N, 0,05 kWh | D+N, 0,05 kWh | D+N, 0,05 kWh |
-| Waterkoker (3×, ca. 0,3 kWh) | D | D | D |
-| **Totaal per 24 uur** | **ca. 2,0 kWh** | **ca. 2,0 kWh** | **ca. 1,9 kWh** |
+| Verbruiker | Lente | Herfst | Zomer | Winter (vorst) |
+|---|---|---|---|---|
+| Koelkast Vitrifrigo (70 W, nachtmodus) | D+N, 800 | D+N, 800 | D+N, 1000 | D+N, 600 |
+| Baltica (vloer, water, HHA, pulsen) | – | – | – | D+N, 100 |
+| Air 2D (laag/hoog) | – | N, 100 | – | N, 150–350 |
+| Starlink Mini (2–3 u) | D, 100 | D, 100 | D, 100 | D, 150 |
+| Laptop (60 W laden, 57 Wh accu) | D, 60 | D, 60 | D, 60 | D, 60 |
+| Verlichting | N, 100 | N, 100 | N, 50 | N, 100 |
+| Domes (2 × 2 A) | N, 50 | N, 50 | N, 50 | N, 50 |
+| MaxxFan Deluxe (12V, 20 W) | N, 100 | N, 100 | N, 200 | – (dicht) |
+| Ogo (8× 45 s per dag) | D, 12 | D, 12 | D, 12 | D, 12 |
+| Dashcam (15 W, 24 u) | D+N, 360 | D+N, 360 | D+N, 360 | D+N, 360 |
+| Waterkoker (3× per dag) | D, 300 | D, 300 | D, 300 | D, 300 |
+| Telefoons / USB | D+N, 50 | D+N, 50 | D+N, 50 | D+N, 50 |
+| Ablemail AMT12-2, basisverbruik | D+N, 1 | D+N, 1 | D+N, 1 | D+N, 1 |
+| Ablemail, pulsen bij lage startaccu | onbekend | onbekend | onbekend | onbekend |
+| **Totaal per 24 uur** | **ca. 1930** | **ca. 2030** | **ca. 2180** | **ca. 2030** |
 
-Inductie (ca. 1,9 kWh DC, 50 minuten per dag) en slow cooker (ca. 1,8 kWh DC, 8 uur) staan niet in het totaal. Inductie geldt alleen in de zomer, dagelijks. De slow cooker vooral op ritdagen.
+Lente en herfst zijn schattingen. Lente heeft geen verwarming en een zonnigere dag. Herfst heeft een beperkte Air 2D 's nachts.
+
+Inductie (ca. 1900 Wh DC, 50 minuten per dag) en slow cooker (ca. 1800 Wh DC, 8 uur) staan niet in het totaal. Inductie geldt alleen in de zomer, dagelijks. De slow cooker vooral op ritdagen.
+
+## Ablemail AMT12-2
+
+Het basisverbruik van de Ablemail volgt uit de handleiding: minder dan 2 mA op 12V, en 1 Ah per 20 dagen. Dat is ongeveer 1 Wh per dag. Het is dus verwaarloosbaar.
+
+Het pulseren is daar niet in opgenomen. Wanneer de startaccu onder de drempel komt, trekt de Ablemail elke 6 seconden enkele ampère, voor enkele seconden. Dat kan het verbruik sterk verhogen. Een schatting: 3 A gedurende 2 seconden per 6 seconden is gemiddeld 1 A, dus ongeveer 24 Ah en 290 Wh per dag. Dat getal is een voorbeeld, de werkelijke pulsduur en stroom zijn nog niet gemeten.
+
+Uit de handleiding:
+- Het apparaat laadt de startaccu bij tot ongeveer 11,5 V en 11,7 V.
+- Wanneer een zonnepaneel of lader op de huishoudaccu zit, laat hij maximaal 4 A stromen van de huishoudaccu naar de startaccu, meestal minder.
+- Het werkt op 12V en op 24V, en de uitgang is altijd 12V.
+
+Consequentie: houd de startaccu boven de drempel (12,4 V of 12,8 V, afhankelijk van de instelling). Dan pulseert hij niet, en het basisverbruik blijft ongeveer 1 Wh per dag. Meet de pulsen met een SmartShunt of BMV, voordat je de cijfers in de totalen opneemt.
 
 ## Grafieken
 
@@ -47,21 +63,21 @@ Inductie (ca. 1,9 kWh DC, 50 minuten per dag) en slow cooker (ca. 1,8 kWh DC, 8 
   const axis = { ticks: { font: { size: 12 } } };
   function draw(id, cfg) { const el = document.getElementById(id); if (el) new Chart(el, cfg); }
   draw('seasonChart', { type: 'bar',
-    data: { labels: ['Voorjaar / herfst', 'Zomer basis', 'Zomer met koken', 'Winter (vorst)'],
-            datasets: [{ label: 'kWh per 24 uur', data: [2.0, 2.0, 5.7, 1.9], backgroundColor: [grey, teal, coral, blue] }] },
+    data: { labels: ['Lente', 'Herfst', 'Zomer basis', 'Zomer met koken', 'Winter (vorst)'],
+            datasets: [{ label: 'Wh per 24 uur', data: [1930, 2030, 2180, 5880, 2030], backgroundColor: [teal, grey, amber, coral, blue] }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-               scales: { x: axis, y: { ...axis, beginAtZero: true, title: { display: true, text: 'kWh per 24 uur' } } } } });
+               scales: { x: axis, y: { ...axis, beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } } } } });
   draw('deviceChart', { type: 'bar',
-    data: { labels: ['Koelkast','Baltica','Air 2D','Starlink','Laptop','Verlichting','Domes','MaxxFan','Ogo','Dashcam','Ablemail','Telefoons'],
-            datasets: [{ label: 'Zomer', data: [1.0,0,0,0.1,0.06,0.05,0.05,0.2,0.012,0.36,0.14,0.05], backgroundColor: teal },
-                       { label: 'Winter (vorst)', data: [0.6,0.1,0.25,0.15,0.06,0.1,0.05,0,0.012,0.36,0.14,0.05], backgroundColor: blue }] },
+    data: { labels: ['Koelkast','Baltica','Air 2D','Starlink','Laptop','Verlichting','Domes','MaxxFan','Ogo','Dashcam','Waterkoker','Telefoons','Ablemail'],
+            datasets: [{ label: 'Zomer', data: [1000,0,0,100,60,50,50,200,12,360,300,50,1], backgroundColor: teal },
+                       { label: 'Winter (vorst)', data: [600,100,250,150,60,100,50,0,12,360,300,50,1], backgroundColor: blue }] },
     options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y',
-               scales: { x: { beginAtZero: true, title: { display: true, text: 'kWh per 24 uur' } }, y: axis } } });
+               scales: { x: { beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } }, y: axis } } });
   draw('balanceChart', { type: 'bar',
     data: { labels: ['Zonopbrengst', 'Basisverbruik', 'Inductie', 'Slow cooker'],
-            datasets: [{ label: 'kWh per zomerdag', data: [3.5, 2.0, 1.9, 1.8], backgroundColor: [amber, grey, coral, coral] }] },
+            datasets: [{ label: 'Wh per zomerdag', data: [3500, 2180, 1900, 1800], backgroundColor: [amber, grey, coral, coral] }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
-               scales: { x: axis, y: { ...axis, beginAtZero: true, title: { display: true, text: 'kWh per zomerdag' } } } } });
+               scales: { x: axis, y: { ...axis, beginAtZero: true, title: { display: true, text: 'Wh per zomerdag' } } } } });
 })();
 </script>
 
@@ -72,7 +88,8 @@ Inductie (ca. 1,9 kWh DC, 50 minuten per dag) en slow cooker (ca. 1,8 kWh DC, 8 
 
 ## Open punten
 
-- Zonopbrengst in voorjaar, herfst en winter (nog te meten).
-- Air 2D: uren per dag en de verdeling laag/hoog in de winter.
+- Zonopbrengst in lente, herfst en winter (nog te meten).
+- Air 2D: uren per dag en de verdeling laag/hoog in de winter en herfst.
+- Ablemail: pulsduur en stroom bij lage startaccu, meten met een SmartShunt of BMV.
 - Ogo: piekvermogen van het roerwerk.
 - Slow cooker en eBikes: vermogen bevestigen.

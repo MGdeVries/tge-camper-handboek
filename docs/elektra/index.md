@@ -1,6 +1,6 @@
 # Elektra
 
-24V-huishoudsysteem met een zelfbouw LiFePO4-accu van ±4,7 kWh, Victron Lynx-verdeling, Pekaway Fusy-zekeringblokken en Pekaway VAN PI CORE PRO als besturing.
+24V-huishoudsysteem met een zelfbouw LiFePO4-accu van ±4700 Wh, Victron Lynx-verdeling, Pekaway Fusy-zekeringblokken en Pekaway VAN PI CORE PRO als besturing.
 
 ## Schema's
 
