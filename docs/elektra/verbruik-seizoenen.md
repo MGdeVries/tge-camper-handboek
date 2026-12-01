@@ -50,7 +50,7 @@ Consequentie: houd de startaccu boven de drempel (12,4 V of 12,8 V, afhankelijk 
 
 <div class="chart-wrap"><canvas id="seasonChart"></canvas></div>
 
-### Zomer tegenover winter per verbruiker
+### Verbruikers per seizoen
 
 <div class="chart-wrap tall"><canvas id="deviceChart"></canvas></div>
 
@@ -70,9 +70,12 @@ Consequentie: houd de startaccu boven de drempel (12,4 V of 12,8 V, afhankelijk 
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
                scales: { x: axis, y: { ...axis, beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } } } } });
   draw('deviceChart', { type: 'bar',
-    data: { labels: ['Koelkast','Baltica','Air 2D','Starlink','Laptop','Verlichting','Domes','MaxxFan','Dome-fans','Ogo','Dashcam','Waterkoker','Telefoons','Ablemail'],
-            datasets: [{ label: 'Zomer', data: [1000,0,0,100,60,50,50,200,24,12,360,300,50,1], backgroundColor: teal },
-                       { label: 'Winter (vorst)', data: [600,100,250,150,60,100,50,0,12,12,360,300,50,1], backgroundColor: blue }] },
+    data: { labels: ['Koelkast','Baltica','Air 2D','Starlink','Laptop','Verlichting','Domes','MaxxFan Deluxe','Dome badkamer','Dome keuken','Ogo','Dashcam','Waterkoker','Telefoons','Ablemail (basis)'],
+            datasets: [
+              { label: 'Lente', data: [800,0,0,100,60,100,50,100,12,12,12,360,300,50,1], backgroundColor: teal },
+              { label: 'Herfst', data: [800,0,100,100,60,100,50,100,12,12,12,360,300,50,1], backgroundColor: grey },
+              { label: 'Zomer', data: [1000,0,0,100,60,50,50,200,12,12,12,360,300,50,1], backgroundColor: amber },
+              { label: 'Winter (vorst)', data: [600,100,250,150,60,100,50,0,12,0,12,360,300,50,1], backgroundColor: blue }] },
     options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y',
                scales: { x: { beginAtZero: true, title: { display: true, text: 'Wh per 24 uur' } }, y: axis } } });
   draw('balanceChart', { type: 'bar',
@@ -85,7 +88,7 @@ Consequentie: houd de startaccu boven de drempel (12,4 V of 12,8 V, afhankelijk 
 
 <style>
 .chart-wrap { position: relative; height: 320px; margin: 0.5em 0 1.5em; }
-.chart-wrap.tall { height: 380px; }
+.chart-wrap.tall { height: 620px; }
 </style>
 
 ## Open punten
