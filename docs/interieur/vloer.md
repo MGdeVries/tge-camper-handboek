@@ -1,15 +1,14 @@
 # Vloer (zone Z12)
 
-De vloer is een belangrijk onderdeel van de ombouw. Er lopen kabels en vloerverwarming door, en het hele interieur wordt eraan vastgezet. Hieronder de opbouw van boven naar onder: laag 8 (zeil) bovenop, laag 1 (wagenbodem) onderop.
+De vloer is een belangrijk onderdeel van de ombouw. Er lopen kabels en vloerverwarming door, en het hele interieur wordt eraan vastgezet. Hieronder de opbouw van boven naar onder: laag 7 (zeil) bovenop, laag 1 (wagenbodem) onderop.
 
 ## Opbouw
 
 | Laag | Wat | Functie |
 |---|---|---|
-| 8 | **Antislip-linoleum / zeil** | slijtlaag, waterdicht en makkelijk schoon te houden |
-| 7 | **Houten toplaag** | dragende vloer |
-| 6 | **Stalen platen met blindklinkmoeren** (plaatselijk, onder de houten toplaag) | vaste bevestigingspunten voor het interieur (meubels, stoelen, bedden) |
-| 5 | **Dunne laag plywood** | dempt de hoge temperatuur van de koelvloeistof naar de voeten en verdeelt de warmte; ondergrond voor de stalen platen |
+| 7 | **Antislip-linoleum / zeil** | slijtlaag, waterdicht en makkelijk schoon te houden |
+| 6 | **Houten toplaag** | dragende vloer: dempt de hoge temperatuur van de koelvloeistof naar de voeten en verdeelt de warmte; onderzijde 1mm uitfrezen voor de stalen platen met blindklinkmoeren |
+| 5 | **Stalen platen met blindklinkmoeren** (plaatselijk, onder de houten toplaag) | vaste bevestigingspunten voor het interieur (meubels, stoelen, bedden) |
 | 4 | **Vloerverwarmingsbuis** in de isolatie, verhoogd in omega-profielen boven de heuvels van de ribbelvloer (betere warmteoverdracht naar de houten toplaag, kruist de elektra niet). Waarschijnlijk 16 mm buitendiameter, nog niet besloten | koelvloeistof uit het Baltica/Flow 5D-circuit |
 | 3 | **Bo-dapter-isolatieplaten** (camper-adapter.de), in een **dikkere versie op maat**. Ter plekke uitgefreesd, zodat de elektrabuizen in de dalen van de ribbelvloer liggen | isolatie en egale ondergrond. Dikker dan standaard, omdat de vloerverwarmingsbuis erdoor loopt |
 | 2 | **Slagvaste grijze PVC-installatiebuis 16 mm** (waarschijnlijk) langs de rand van de bus, gelijmd met dezelfde lijm als de XPS. **Ribbelbuis** alleen voor de bochten | kabelgoten voor de voedingskabels van de 2× Orion XS 1400 (25 mm² vanaf de Blue Sea 6007), de Ablemail-druppellader en een 2,5 mm²-meetdraad van de shunt naar de pluspool van de startaccu (spanningsmeting) |
@@ -40,6 +39,6 @@ Bron: [camper-adapter.de – Bo-dapter Crafter 2 / MAN TGE](https://camper-adapt
 - [ ] Dikte van de Bo-dapter op maat (diameter vloerverwarmingsbuis + dekking)
 - [ ] Type en diameter vloerverwarmingsbuis, lusindeling
 - [ ] Vloer als eigen circuit op het kleppenblok (klep 4) met temperatuursensor
-- [ ] Dikte plywood, toplaag en stalen platen; maat en plaats van de blindklinkmoeren (M6/M8)
+- [ ] Dikte toplaag en stalen platen; maat en plaats van de blindklinkmoeren (M6/M8)
 - [ ] Merk/type antislip-linoleum
 - [ ] Route en aantal ribbelbuizen (Orion-kabels 2× 25 mm², Ablemail)
