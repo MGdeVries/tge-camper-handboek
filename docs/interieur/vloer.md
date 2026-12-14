@@ -8,7 +8,7 @@ De vloer is een belangrijk onderdeel van de ombouw. Er lopen kabels en vloerverw
 |---|---|---|
 | 7 | **Antislip-linoleum / zeil** | slijtlaag, waterdicht en makkelijk schoon te houden |
 | 6 | **Houten toplaag** | dragende vloer: dempt de hoge temperatuur van de koelvloeistof naar de voeten en verdeelt de warmte; onderzijde 1mm uitfrezen voor de stalen platen met blindklinkmoeren |
-| 5 | **Stalen platen met blindklinkmoeren** (plaatselijk, onder de houten toplaag) | vaste bevestigingspunten voor het interieur (meubels, stoelen, bedden) |
+| 5 | **Stalen platen met blindklinkmoeren** (plaatselijk, onder de houten toplaag) | vaste bevestigingspunten voor het interieur (douchebak, 3x keukenkasten, koelkastbehuizing) |
 | 4 | **Vloerverwarmingsbuis** in de isolatie, verhoogd in omega-profielen boven de heuvels van de ribbelvloer (betere warmteoverdracht naar de houten toplaag, kruist de elektra niet). Waarschijnlijk 16 mm buitendiameter, nog niet besloten | koelvloeistof uit het Baltica/Flow 5D-circuit |
 | 3 | **Bo-dapter-isolatieplaten** (camper-adapter.de), in een **dikkere versie op maat**. Ter plekke uitgefreesd, zodat de elektrabuizen in de dalen van de ribbelvloer liggen | isolatie en egale ondergrond. Dikker dan standaard, omdat de vloerverwarmingsbuis erdoor loopt |
 | 2 | **Slagvaste grijze PVC-installatiebuis 16 mm** (waarschijnlijk) langs de rand van de bus, gelijmd met dezelfde lijm als de XPS. **Ribbelbuis** alleen voor de bochten | kabelgoten voor de voedingskabels van de 2× Orion XS 1400 (25 mm² vanaf de Blue Sea 6007), de Ablemail-druppellader en een 2,5 mm²-meetdraad van de shunt naar de pluspool van de startaccu (spanningsmeting) |
