@@ -33,15 +33,15 @@ Motorrijtuigenbelasting, per kwartaal (tarief bestelauto). Bij inschrijving als 
 
 ## Alle regels
 
-| Datum | Omschrijving | Km-stand | Bedrag |
-|---|---|---:|---:|
-| 07-12-2026 | Motorrijtuigenbelasting | – | € 211,00 |
-| 07-09-2026 | Motorrijtuigenbelasting | – | € 211,00 |
-| 07-06-2026 | Motorrijtuigenbelasting | – | € 211,00 |
-| 07-03-2026 | Motorrijtuigenbelasting | – | € 211,00 |
-| 07-12-2025 | Motorrijtuigenbelasting | – | € 211,00 |
-| 07-09-2025 | Motorrijtuigenbelasting | – | € 211,00 |
-| 07-06-2025 | Motorrijtuigenbelasting | – | € 211,00 |
-| 07-03-2025 | Motorrijtuigenbelasting | – | € 211,00 |
+| Datum | Omschrijving | Notitie | Km-stand | Bedrag |
+|---|---|---|---:|---:|
+| 07-12-2026 | Motorrijtuigenbelasting | Quarterly Road Tax | – | € 211,00 |
+| 07-09-2026 | Motorrijtuigenbelasting | Quarterly Road Tax | – | € 211,00 |
+| 07-06-2026 | Motorrijtuigenbelasting | Quarterly Road Tax | – | € 211,00 |
+| 07-03-2026 | Motorrijtuigenbelasting | Quarterly Road Tax | – | € 211,00 |
+| 07-12-2025 | Motorrijtuigenbelasting | Quarterly Road tax | – | € 211,00 |
+| 07-09-2025 | Motorrijtuigenbelasting | Quarterly Road tax | – | € 211,00 |
+| 07-06-2025 | Motorrijtuigenbelasting | Quarterly Road tax | – | € 211,00 |
+| 07-03-2025 | Motorrijtuigenbelasting | Quarterly Road Tax | – | € 211,00 |
 
 [← Alle kosten](index.md)

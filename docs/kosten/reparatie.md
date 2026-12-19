@@ -33,8 +33,34 @@ Reparaties buiten het gewone onderhoud. De begroting is een buffer die oploopt m
 
 ## Alle regels
 
-| Datum | Omschrijving | Km-stand | Bedrag |
-|---|---|---:|---:|
-| 03-03-2026 | Reparatie | – | € 603,58 |
+| Datum | Omschrijving | Notitie | Km-stand | Bedrag |
+|---|---|---|---:|---:|
+| 03-03-2026 | Reparatie | Uitgevoerde werkzaamheden Onderdeelnummer Aantal Prijs BedragAanname… | – | € 603,58 |
+
+### Toelichting per post
+
+??? note "03-03-2026 · Reparatie · € 603,58"
+
+    ```text
+    Uitgevoerde werkzaamheden Onderdeelnummer Aantal Prijs BedragAanname voertuig
+    Schadeherstel inclusief vervangen parkeeersensor, mistlamp
+    vervangen
+    166,20
+    SENSOR-DIEPZWART 5WA919275A 905 1,00 138,88 138,88
+    HOUDER MATZWART 65274400009 1,00 11,22 11,22
+    AFDEKKING 65416100072 1,00 25,73 25,73
+    MISTLAMP RECHTS TGE 65251026004 1,00 146,05 146,05
+    Verrichting subtotaal 488,08
+    Alleen schade begroting maken 0,00
+    Verrichting subtotaal 0,00
+    Diversen Bedrag
+    Kleinmateriaal € 8,31
+    Milieutoeslag € 2,44
+    Totalen
+    Subtotaal excl. BTW € 498,83 EUR
+    BTW 21,00% € 104,75 EUR
+    Totaal bedrag € 603,58 EUR
+    ```
+
 
 [← Alle kosten](index.md)

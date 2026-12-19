@@ -1,45 +1,97 @@
 datum,soort,bedrag,km,notitie
-07.03.2025,Versicherung,99.33,,
-07.03.2025,Steuer,211.00,,
-07.04.2025,Versicherung,99.33,,
-07.05.2025,Versicherung,99.33,,
-07.06.2025,Versicherung,99.33,,
-07.06.2025,Steuer,211.00,,
-16.06.2025,Wartung,,4999,
-07.07.2025,Versicherung,99.33,,
-27.07.2025,Wartung,,8900,
-07.08.2025,Versicherung,99.33,,
-08.08.2025,Wartung,,10592,
-18.08.2025,Wartung,,12190,
-07.09.2025,Versicherung,99.33,,
-07.09.2025,Steuer,211.00,,
-07.10.2025,Versicherung,99.33,,
-07.11.2025,Versicherung,99.33,,
-07.12.2025,Versicherung,99.33,,
-07.12.2025,Steuer,211.00,,
-12.12.2025,Wartung,,18676,
-24.12.2025,Wartung,25.59,,
-07.01.2026,Versicherung,99.33,,
-07.02.2026,Versicherung,99.33,,
-03.03.2026,Reparatur,603.58,,
-07.03.2026,Versicherung,106.23,,
-07.03.2026,Steuer,211.00,,
-07.04.2026,Versicherung,106.23,,
-03.05.2026,Wartung,,,
-05.05.2026,Zubehör,,,
-07.05.2026,Versicherung,106.23,,
-07.06.2026,Versicherung,106.23,,
-07.06.2026,Steuer,211.00,,
-07.07.2026,Versicherung,106.23,,
-07.07.2026,Wartung,,33105,
-07.08.2026,Versicherung,106.23,,
-21.08.2026,Ölwechsel,500.00,37860,
-21.08.2026,Reifenwechsel,1000.00,37860,
-21.08.2026,Zubehör,1500.00,37860,
-21.08.2026,Zubehör,1000.00,37860,
-07.09.2026,Versicherung,106.23,,
-07.09.2026,Steuer,211.00,,
-07.10.2026,Versicherung,106.23,,
-07.11.2026,Versicherung,106.23,,
-07.12.2026,Versicherung,106.23,,
-07.12.2026,Steuer,211.00,,
+07.12.2026,Versicherung,106.23,,Monthly insurance
+07.12.2026,Steuer,211.00,,Quarterly Road Tax
+07.11.2026,Versicherung,106.23,,Monthly insurance
+07.10.2026,Versicherung,106.23,,Monthly insurance
+07.09.2026,Versicherung,106.23,,Monthly insurance
+07.09.2026,Steuer,211.00,,Quarterly Road Tax
+21.08.2026,Reifenwechsel,1000.00,37860.00,"5x BF Goodrich AT K02 tyres, 245/70 R17"
+21.08.2026,Zubehör,1500.00,37860.00,"5x Eta Beta Combat CV rims, 17""
+5x TPMS sensors"
+21.08.2026,Zubehör,1000.00,37860.00,"1: Integration of Wenning box (https://www.wenning.de/Tacho-Kalibrierung-CAN-Bus.html) to manipulate the tyre size towards the ECU as larger than homologated tyres have been put on the vehicle, sized 245/70 R17 as opposed to OEM 235/65 R16.
+Cost: € 600 ex sales tax for the hardware, €400 for labour.
+
+2: A colour coded rail is mounted under warranty as the rail that came with the vehicle started to rust. I had to pay to paint it, not the replacement part nor the labour.
+Price: € 350 ex 21% sales tax."
+21.08.2026,Ölwechsel,500.00,37860.00,The adviced oil change interval is every 30.000km but I do this around half of this
+07.08.2026,Versicherung,106.23,,Monthly insurance
+07.07.2026,Wartung,,33105.00,"Added 300cc oil.
+
+dipstick sat at 80%, after filling at 100%."
+07.07.2026,Versicherung,106.23,,Monthly insurance
+07.06.2026,Versicherung,106.23,,Monthly insurance
+07.06.2026,Steuer,211.00,,Quarterly Road Tax
+07.05.2026,Versicherung,106.23,,Monthly insurance
+05.05.2026,Zubehör,,,"Installed aerodynamic roof rack with 4* 200Wp solar panels, 2* MaxxFan Dome fans, 1* MaxxFan Deluxe Compact fan."
+03.05.2026,Wartung,,,"Added 300cc of oil 
+
+Already paid for on 24-12-2025."
+07.04.2026,Versicherung,106.23,,Monthly insurance
+07.03.2026,Versicherung,106.23,,Monthly insurance
+07.03.2026,Steuer,211.00,,Quarterly Road Tax
+03.03.2026,Reparatur,603.58,,"Uitgevoerde werkzaamheden Onderdeelnummer Aantal Prijs BedragAanname voertuig
+Schadeherstel inclusief vervangen parkeeersensor, mistlamp 
+vervangen
+166,20
+SENSOR-DIEPZWART 5WA919275A 905 1,00 138,88 138,88
+HOUDER MATZWART 65274400009 1,00 11,22 11,22
+AFDEKKING 65416100072 1,00 25,73 25,73
+MISTLAMP RECHTS TGE 65251026004 1,00 146,05 146,05
+Verrichting subtotaal 488,08
+Alleen schade begroting maken 0,00
+Verrichting subtotaal 0,00
+Diversen Bedrag
+Kleinmateriaal € 8,31
+Milieutoeslag € 2,44
+Totalen
+Subtotaal excl. BTW € 498,83 EUR
+BTW 21,00% € 104,75 EUR
+Totaal bedrag € 603,58 EUR"
+07.02.2026,Versicherung,99.33,,Monthly insurance
+23.01.2026,Wartung,468.04,19957.00,"1: Aanname voertuig € 0,00
+2: Olie service man tge volgens lijst uitgevoerd (long-life). € 138,50
+3: Gebruik odis diagnose systeem. € 41,55
+4: Airbag storing omdat stoel er uit geweest is. Controle storing, foutcode's gewist. € 13,85
+5: Kleur van de oude motorolie controleren, ivm gereden op HVO
+Olie is nog hier gebleven , ligt klaar op onze receptie € 0,00
+
+Onderdeelnummer__Omschrijving________________Aantal__Stuksprijs__Bedrag
+65055046002______OLIEFILTER TGE______________1,00____23,61_______€ 23,61
+EZ1009___________RUITENSPROEIER VULLING 1L___1,00____ 3,60________€ 3,60
+MF98400200B1_____BRANDSTOFSYST.PROTECT 984___1,00____27,58_______€ 27,58
+CAS1000__________MOTOROLIE EDGE PRLL3 0W30___7,40____17,10______€ 126,54
+
+Diversen__________Bedrag
+Kleinmateriaal____€ 9,70
+Milieutoeslag_____€ 1,88
+
+Totalen
+Subtotaal excl. BTW________________€ 386,81 EUR
+BTW 21,00%__________________________€ 81,23 EUR
+Totaal bedrag______________________€ 468,04 EUR"
+07.01.2026,Versicherung,99.33,,Monthly insurance
+24.12.2025,Wartung,25.59,,"1 liter of MAN VIVAX 507.00 0W30  € 21,15
+VAT 21% 4,44
+
+Totaal: € 25,59"
+12.12.2025,Wartung,,18676.00,"Added 150cc of oil, the first litre is now consumed @ 18.676km. 
+Dipstick sat at 80%, now 90%."
+07.12.2025,Versicherung,99.33,,Monthly insurance
+07.12.2025,Steuer,211.00,,Quarterly Road tax
+07.11.2025,Versicherung,99.33,,Monthly Insurance
+07.10.2025,Versicherung,99.33,,Monthly insurance
+07.09.2025,Versicherung,99.33,,Monthly insurance
+07.09.2025,Steuer,211.00,,Quarterly Road tax
+18.08.2025,Wartung,,12190.00,"Added 150cc of oil, dipstick level went from 80% to 90%."
+08.08.2025,Wartung,,10592.00,"Added 150cc of oil, dipstick level went from 80% to 90%."
+07.08.2025,Versicherung,99.33,,Monthly insurance
+27.07.2025,Wartung,,8900.00,"Added 150cc of oil, dipstick level went from 80% to 90%."
+07.07.2025,Versicherung,99.33,,Monthly insurance
+16.06.2025,Wartung,,4999.00,"Added 400cc of oil. Dipstick sat at 70%, now at 90%.
+Dealer provided one flask of oil at time of delivery, therefore no further cost."
+07.06.2025,Versicherung,99.33,,Monthly insurance
+07.06.2025,Steuer,211.00,,Quarterly Road tax
+07.05.2025,Versicherung,99.33,,Monthly insurance
+07.04.2025,Versicherung,99.33,,Monthly insurance
+07.03.2025,Versicherung,99.33,,Monthly insurance
+07.03.2025,Steuer,211.00,,Quarterly Road Tax

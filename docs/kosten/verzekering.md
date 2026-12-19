@@ -33,29 +33,29 @@ Maandelijkse premie van de autoverzekering.
 
 ## Alle regels
 
-| Datum | Omschrijving | Km-stand | Bedrag |
-|---|---|---:|---:|
-| 07-12-2026 | Verzekering | – | € 106,23 |
-| 07-11-2026 | Verzekering | – | € 106,23 |
-| 07-10-2026 | Verzekering | – | € 106,23 |
-| 07-09-2026 | Verzekering | – | € 106,23 |
-| 07-08-2026 | Verzekering | – | € 106,23 |
-| 07-07-2026 | Verzekering | – | € 106,23 |
-| 07-06-2026 | Verzekering | – | € 106,23 |
-| 07-05-2026 | Verzekering | – | € 106,23 |
-| 07-04-2026 | Verzekering | – | € 106,23 |
-| 07-03-2026 | Verzekering | – | € 106,23 |
-| 07-02-2026 | Verzekering | – | € 99,33 |
-| 07-01-2026 | Verzekering | – | € 99,33 |
-| 07-12-2025 | Verzekering | – | € 99,33 |
-| 07-11-2025 | Verzekering | – | € 99,33 |
-| 07-10-2025 | Verzekering | – | € 99,33 |
-| 07-09-2025 | Verzekering | – | € 99,33 |
-| 07-08-2025 | Verzekering | – | € 99,33 |
-| 07-07-2025 | Verzekering | – | € 99,33 |
-| 07-06-2025 | Verzekering | – | € 99,33 |
-| 07-05-2025 | Verzekering | – | € 99,33 |
-| 07-04-2025 | Verzekering | – | € 99,33 |
-| 07-03-2025 | Verzekering | – | € 99,33 |
+| Datum | Omschrijving | Notitie | Km-stand | Bedrag |
+|---|---|---|---:|---:|
+| 07-12-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-11-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-10-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-09-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-08-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-07-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-06-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-05-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-04-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-03-2026 | Verzekering | Monthly insurance | – | € 106,23 |
+| 07-02-2026 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-01-2026 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-12-2025 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-11-2025 | Verzekering | Monthly Insurance | – | € 99,33 |
+| 07-10-2025 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-09-2025 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-08-2025 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-07-2025 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-06-2025 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-05-2025 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-04-2025 | Verzekering | Monthly insurance | – | € 99,33 |
+| 07-03-2025 | Verzekering | Monthly insurance | – | € 99,33 |
 
 [← Alle kosten](index.md)

@@ -17,11 +17,37 @@ Kosten die niet onder de andere soorten vallen, zoals accessoires, parkeren en t
 
 ## Alle regels
 
-| Datum | Omschrijving | Km-stand | Bedrag |
-|---|---|---:|---:|
-| 21-08-2026 | Accessoires | 37.860 | € 1.000,00 |
-| 21-08-2026 | Accessoires | 37.860 | € 1.500,00 |
-| 05-05-2026 | Accessoires | – | *geen bedrag* |
+| Datum | Omschrijving | Notitie | Km-stand | Bedrag |
+|---|---|---|---:|---:|
+| 21-08-2026 | Accessoires | 1: Integration of Wenning box (https://www.wenning.de/Tacho-Kalibrier… | 37.860 | € 1.000,00 |
+| 21-08-2026 | Accessoires | 5x Eta Beta Combat CV rims, 17" | 37.860 | € 1.500,00 |
+| 05-05-2026 | Accessoires | Installed aerodynamic roof rack with 4* 200Wp solar panels, 2* MaxxFa… | – | *geen bedrag* |
+
+### Toelichting per post
+
+??? note "21-08-2026 · Accessoires · € 1.000,00"
+
+    ```text
+    1: Integration of Wenning box (https://www.wenning.de/Tacho-Kalibrierung-CAN-Bus.html) to manipulate the tyre size towards the ECU as larger than homologated tyres have been put on the vehicle, sized 245/70 R17 as opposed to OEM 235/65 R16.
+    Cost: € 600 ex sales tax for the hardware, €400 for labour.
+    
+    2: A colour coded rail is mounted under warranty as the rail that came with the vehicle started to rust. I had to pay to paint it, not the replacement part nor the labour.
+    Price: € 350 ex 21% sales tax.
+    ```
+
+??? note "21-08-2026 · Accessoires · € 1.500,00"
+
+    ```text
+    5x Eta Beta Combat CV rims, 17"
+    5x TPMS sensors
+    ```
+
+??? note "05-05-2026 · Accessoires · geen bedrag"
+
+    ```text
+    Installed aerodynamic roof rack with 4* 200Wp solar panels, 2* MaxxFan Dome fans, 1* MaxxFan Deluxe Compact fan.
+    ```
+
 
 *1 regel(s) zonder bedrag in Spritmonitor. Vul het bedrag van de rekening daar aan, dan telt het mee.*
 

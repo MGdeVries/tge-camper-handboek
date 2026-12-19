@@ -126,16 +126,20 @@ def refresh_from_api():
             print(f"costtypes.json niet gelezen: {e}")
         with FUEL_CSV.open("w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["datum", "km", "liters", "verbruik", "kosten", "brandstof"])
+            w.writerow(["datum", "km", "trip", "liters", "verbruik", "kosten", "brandstof", "land", "kenmerken", "wegtype"])
             for e in fuel:
-                w.writerow([first(e, "date"), first(e, "odometer"), first(e, "quantity"), first(e, "consumption"),
-                            first(e, "cost"), sorts.get(str(first(e, "fuelsortid")), first(e, "fuelsortid"))])
+                # bewust GEEN locatie, tankstation, straat of notitie: daaruit is af te leiden waar de eigenaar woont
+                w.writerow([first(e, "date"), first(e, "odometer"), first(e, "trip"), first(e, "quantity"),
+                            first(e, "consumption"), first(e, "cost"),
+                            sorts.get(str(first(e, "fuelsortid")), first(e, "fuelsortid")),
+                            first(e, "country"), first(e, "attributes"), first(e, "streets")])
         with COST_CSV.open("w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["datum", "soort", "bedrag", "km", "notitie"])
             for c in costs:
                 tid = str(first(c, "costtypeid", "costtype"))
-                w.writerow([first(c, "date"), ctypes.get(tid, tid), first(c, "cost"), first(c, "odometer"), ""])
+                w.writerow([first(c, "date"), ctypes.get(tid, tid), first(c, "cost"), first(c, "odometer"),
+                            schoon(first(c, "note"))])
         return "Spritmonitor-API (automatisch bijgewerkt)"
     except Exception as e:
         print(f"API niet gelukt, CSV wordt gebruikt: {e}", file=sys.stderr)
@@ -143,6 +147,24 @@ def refresh_from_api():
 
 
 # ------------------------------------------------------------------ data
+def schoon(t):
+    """Haalt persoonsgegevens uit notities voordat ze in de openbare repo komen."""
+    import re
+    t = str(t or "").replace("\r", "")
+    pats = [
+        r"[\w.+-]+@[\w-]+\.[\w.]+",                                  # e-mail
+        r"\bNL\d{2}\s?[A-Z]{4}(?:\s?\d{4}){2}\s?\d{2}\b",            # IBAN
+        r"\bNL\d{9}B\d{2}\b",                                       # btw-nummer
+        r"\b[A-HJ-NPR-Z0-9]{17}\b",                                   # VIN
+        r"\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9]{1,3}-[A-Z0-9]{2,3}-[A-Z0-9]{1,3}\b",  # kenteken
+        r"(?:\+31|\b0)[\s-]?\d(?:[\s-]?\d){8}\b",                    # telefoon
+        r"(?i)\b(?:kvk|klant|order|offerte|factuur)(?:nummer|nr\.?)?[:\s]*\d{4,}",
+    ]
+    for p in pats:
+        t = re.sub(p, "[verwijderd]", t)
+    return t.strip()
+
+
 def num(x):
     try:
         return float(str(x).replace(",", "."))
@@ -179,14 +201,17 @@ def load():
         for r in csv.DictReader(f):
             fuel.append({"datum": pdate(r["datum"]), "km": num(r["km"]), "liters": num(r["liters"]) or 0.0,
                          "verbruik": num(r["verbruik"]), "bedrag": num(r["kosten"]) or 0.0,
-                         "brandstof": brandstofnaam(r["brandstof"] or "")})
+                         "brandstof": brandstofnaam(r["brandstof"] or ""), "trip": num(r.get("trip")),
+                         "land": (r.get("land") or "").strip(), "kenmerken": (r.get("kenmerken") or "").strip(),
+                         "wegtype": (r.get("wegtype") or "").strip()})
     fuel.sort(key=lambda r: (r["datum"], r["km"] or 0))
     costs = []
     with COST_CSV.open() as f:
         for r in csv.DictReader(f):
             cat, naam = SOORT.get(r["soort"].strip().lower(), ("overig", r["soort"].strip()))
             costs.append({"datum": pdate(r["datum"]), "categorie": cat, "soort": naam,
-                          "bedrag": num(r["bedrag"]), "km": num(r["km"])})
+                          "bedrag": num(r["bedrag"]), "km": num(r["km"]),
+                          "notitie": schoon(r.get("notitie", "")), "spsoort": r["soort"].strip().lower()})
     costs.sort(key=lambda r: r["datum"])
     budget = {}
     with (DATA / "budget.csv").open() as f:
@@ -300,6 +325,30 @@ def tiles(items):
         f"<div><small>{k}</small><b>{v}</b><small>{s}</small></div>" for k, v, s in items) + "</div>\n"
 
 
+
+def kort(t, n=70):
+    t = next((l.strip() for l in str(t or "").splitlines() if l.strip()), "")
+    t = t.replace("|", "\\|")
+    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
+
+
+def lang(t):
+    return len(str(t or "").strip()) > 70 or len([l for l in str(t or "").splitlines() if l.strip()]) > 1
+
+
+def toelichting(rows, titel_fn):
+    """Uitklapblokken met de volledige notitie (factuurregels)."""
+    L = []
+    for r in rows:
+        if r.get("notitie") and lang(r["notitie"]):
+            L.append(f'??? note "{titel_fn(r)}"\n')
+            L.append("    ```text")
+            for l in r["notitie"].splitlines():
+                L.append("    " + l.rstrip())
+            L.append("    ```\n")
+    return L
+
+
 # ------------------------------------------------------------------ berekeningen
 def km_per_jaar(fuel):
     """Gereden km per jaar uit de km-standen bij het tanken."""
@@ -386,13 +435,13 @@ def page_index(fuel, costs, budget, bron, pj, kmj):
     L.append("\nDe begroting staat in `docs/data/budget.csv`.\n")
 
     L.append("## Alle kostenregels\n")
-    L.append("| Datum | Soort | Omschrijving | Km-stand | Liters | Bedrag |")
-    L.append("|---|---|---|---:|---:|---:|")
-    rows = [(r["datum"], "brandstof", r["brandstof"], r["km"], r["liters"], r["bedrag"]) for r in fuel] + \
-           [(r["datum"], r["categorie"], r["soort"], r["km"], None, r["bedrag"]) for r in costs]
-    for d, k, oms, km, l, b in sorted(rows, key=lambda x: (x[0], x[3] or 0), reverse=True):
+    L.append("| Datum | Soort | Omschrijving | Notitie | Km-stand | Liters | Bedrag |")
+    L.append("|---|---|---|---|---:|---:|---:|")
+    rows = [(r["datum"], "brandstof", r["brandstof"], "", r["km"], r["liters"], r["bedrag"]) for r in fuel] + \
+           [(r["datum"], r["categorie"], r["soort"], r["notitie"], r["km"], None, r["bedrag"]) for r in costs]
+    for d, k, oms, nt, km, l, b in sorted(rows, key=lambda x: (x[0], x[4] or 0), reverse=True):
         p = dict((c[0], c[2]) for c in CATS)[k]
-        L.append(f"| {d:%d-%m-%Y} | [{TITEL[k]}]({p}) | {oms} | {nl(km) if km else '–'} | "
+        L.append(f"| {d:%d-%m-%Y} | [{TITEL[k]}]({p}) | {oms} | {kort(nt, 50)} | {nl(km) if km else '–'} | "
                  f"{nl(l, 2) if l else ''} | {eur(b, 2) if b is not None else '*geen bedrag*'} |")
     L.append(f"\n{len(rows)} regels. Data: [tankbeurten](../data/spritmonitor-tankbeurten.csv) · "
              "[overige kosten](../data/spritmonitor-kosten.csv).\n")
@@ -441,10 +490,15 @@ def page_cat(key, fuel, costs, budget, pj, kmj, intro):
         L.append(f"| {j}{' *(lopend)*' if j == TODAY.year else ''} | {eur(b)} | {eur(r)} | {v} | {n if j in pj else ''} |")
     L.append("\n## Alle regels\n")
     if rows:
-        L.append("| Datum | Omschrijving | Km-stand | Bedrag |\n|---|---|---:|---:|")
+        L.append("| Datum | Omschrijving | Notitie | Km-stand | Bedrag |\n|---|---|---|---:|---:|")
         for r in reversed(rows):
-            L.append(f"| {r['datum']:%d-%m-%Y} | {r['soort']} | {nl(r['km']) if r['km'] else '–'} | "
+            L.append(f"| {r['datum']:%d-%m-%Y} | {r['soort']} | {kort(r['notitie'])} | {nl(r['km']) if r['km'] else '–'} | "
                      f"{eur(r['bedrag'], 2) if r['bedrag'] is not None else '*geen bedrag*'} |")
+        tl = toelichting(list(reversed(rows)), lambda r: f"{r['datum']:%d-%m-%Y} · {r['soort']} · "
+                         f"{eur(r['bedrag'], 2) if r['bedrag'] is not None else 'geen bedrag'}")
+        if tl:
+            L.append("\n### Toelichting per post\n")
+            L += tl
         leeg = len(rows) - len(met)
         if leeg:
             L.append(f"\n*{leeg} regel(s) zonder bedrag in Spritmonitor. Vul het bedrag van de rekening daar aan, dan telt het mee.*")
@@ -508,6 +562,12 @@ def page_brandstof(fuel, costs, budget, pj, kmj):
         ("Verbruik", "c3", [100 * mm[m]["l"] / mm[m]["km"] if m in mm and mm[m]["km"] else None for m in ms])], unit="l/100 km"))
     L.append(chart_grouped("Gemiddelde literprijs per maand (€/l)", [mlabel(*m) for m in ms], [
         ("Prijs", "c4", [mm[m]["pe"] / mm[m]["pl"] if m in mm and mm[m]["pl"] else None for m in ms])], unit="€/l"))
+    ro = rijomstandigheden(fuel)
+    for dim, kleur in (("Rijstijl", "c2"), ("Wegtype", "c5"), ("Land", "c6")):
+        g = ro[dim]
+        if g:
+            L.append(chart_grouped(f"Verbruik per {dim.lower()} (l/100 km)", list(g.keys()), [
+                ("Verbruik", kleur, [100 * x["l"] / x["km"] for x in g.values()])], unit="l/100 km"))
     L.append('!!! note "Rekenwijze"\n'
              "    Verbruik = getankte liters na de eerste tankbeurt gedeeld door de gereden km. Spritmonitor rekent per volle "
              "tank en kan iets afwijken. Per maand is het een benadering: een tankbeurt telt mee in de maand waarin je tankt.\n")
@@ -541,6 +601,18 @@ def page_brandstof(fuel, costs, budget, pj, kmj):
              "De bus rijdt vrijwel alleen op HVO100; met zo weinig dieseltankbeurten is het verschil in verbruik niet betrouwbaar "
              "te bepalen. Zie ook [HVO100](../onderhoud/hvo100.md).\n")
 
+    L.append("## Rijomstandigheden\n")
+    L.append("Gewogen verbruik van de volle tankbeurten (liters gedeeld door de gereden km sinds de vorige tankbeurt), "
+             "gegroepeerd op wat je in Spritmonitor bij de tankbeurt hebt aangevinkt.\n")
+    for dim, g in ro.items():
+        if not g:
+            continue
+        L.append(f"| {dim} | Tankbeurten | Km | l/100 km |\n|---|---:|---:|---:|")
+        for k, x in sorted(g.items(), key=lambda kv: -kv[1]["km"]):
+            L.append(f"| {k} | {x['n']} | {nl(x['km'])} | {nl(100 * x['l'] / x['km'], 2)} |")
+        L.append("")
+    L.append("*De tankbeurten in het Verenigd Koninkrijk (augustus 2025) staan in Spritmonitor deels als België. "
+             "Pas het land daar aan, dan klopt deze tabel vanzelf.*\n")
     L.append("## AdBlue\n")
     L.append("Het gemiddelde telt de eerste vulling niet mee en gaat ervan uit dat de tank bij de eerste en de laatste vulling "
              "allebei vol was. Met zo weinig bijvullingen is het een ruwe schatting; Spritmonitor telt de eerste vulling wel mee "
@@ -559,6 +631,104 @@ def page_brandstof(fuel, costs, budget, pj, kmj):
                  f"{nl(r['verbruik'], 2) if r['verbruik'] and r['brandstof'] != 'AdBlue' else '–'} | "
                  f"{nl(r['bedrag'] / r['liters'], 2) if r['liters'] and r['bedrag'] else '–'} | {eur(r['bedrag'], 2)} |")
     L.append("\n[← Alle kosten](index.md)\n")
+    return "\n".join(L)
+
+
+
+STIJL = {"slow": "Rustig", "normal": "Normaal", "fast": "Snel"}
+WEG = {"autobahn": "snelweg", "land": "buitenweg", "city": "stad"}
+LAND = {"NL": "Nederland", "D": "Duitsland", "B": "België", "S": "Zweden", "GB": "Verenigd Koninkrijk",
+        "F": "Frankrijk", "A": "Oostenrijk", "CH": "Zwitserland", "I": "Italië", "DK": "Denemarken", "MA": "Marokko"}
+
+
+def rijomstandigheden(fuel):
+    tank = [r for r in fuel if r["brandstof"] != "AdBlue"]
+    rows, prev = [], None
+    for r in tank:
+        trip = r["trip"] if r["trip"] else (r["km"] - prev if prev is not None and r["km"] else None)
+        prev = r["km"] if r["km"] else prev
+        if r["verbruik"] and r["verbruik"] > 1 and trip:
+            rows.append((r, trip))
+
+    def groep(keyfn):
+        g = OrderedDict()
+        for r, trip in rows:
+            k = keyfn(r)
+            if not k:
+                continue
+            x = g.setdefault(k, {"n": 0, "km": 0.0, "l": 0.0})
+            x["n"] += 1
+            x["km"] += trip
+            x["l"] += r["liters"]
+        return g
+
+    def stijl(r):
+        for t in r["kenmerken"].split(","):
+            if t in STIJL:
+                return STIJL[t]
+        return None
+
+    def weg(r):
+        ts = [WEG[t] for t in ("autobahn", "land", "city") if t in r["wegtype"].split(",")]
+        return " + ".join(ts) if ts else None
+
+    return {
+        "Rijstijl": groep(stijl),
+        "Aanhanger": groep(lambda r: ("Met aanhanger" if "trailer" in r["kenmerken"] else "Zonder aanhanger") if r["kenmerken"] else None),
+        "Wegtype": groep(weg),
+        "Land": groep(lambda r: LAND.get(r["land"], r["land"]) if r["land"] else None),
+    }
+
+
+def snippet_olie(fuel, costs):
+    import re
+    pts = [(r["datum"], r["km"]) for r in fuel if r["km"]]
+
+    def km_op(d):
+        voor = [p for p in pts if p[0] <= d]
+        na = [p for p in pts if p[0] >= d]
+        if voor and na:
+            (d0, k0), (d1, k1) = voor[-1], na[0]
+            return k0 if d1 == d0 else k0 + (k1 - k0) * (d - d0).days / (d1 - d0).days
+        return (voor or na)[-1][1]
+
+    events = []
+    for r in costs:
+        n = r["notitie"]
+        m = re.search(r"(?i)added\s+(\d+)\s*cc", n)
+        wissel = r["spsoort"] in ("ölwechsel",) or re.search(r"(?i)olie ?service|oil change", n)
+        if not (m or wissel):
+            continue
+        km, geschat = (r["km"], False) if r["km"] else (km_op(r["datum"]), True)
+        pc = re.findall(r"(?<![\d,.])(\d{1,3})\s*%", n) if m else []
+        events.append({"datum": r["datum"], "km": km, "geschat": geschat, "cc": int(m.group(1)) if m else 0,
+                       "wissel": bool(wissel) and not m, "peil": " → ".join(pc[:2]) + " %" if pc else ""})
+    events.sort(key=lambda e: e["datum"])
+    if not events:
+        return "*Nog geen bijvulnotities.*"
+
+    L = ["| Datum | Km-stand | Gebeurtenis | Bijgevuld | Peilstok |", "|---|---:|---|---:|---|"]
+    for e in reversed(events):
+        kms = ("±" if e["geschat"] else "") + nl(e["km"])
+        L.append(f"| {e['datum']:%d-%m-%Y} | {kms} | {'Olie ververst' if e['wissel'] else 'Olie bijgevuld'} | "
+                 f"{str(e['cc']) + ' cc' if e['cc'] else '–'} | {e['peil'] or '–'} |")
+
+    # per interval tussen olieverversingen
+    grenzen = [(fuel[0]["datum"], fuel[0]["km"], "aflevering")] + \
+              [(e["datum"], e["km"], "olieverversing") for e in events if e["wissel"]]
+    eind = (max(p[0] for p in pts), max(p[1] for p in pts))
+    L += ["", "| Periode | Van km | Tot km | Gereden | Bijgevuld | Per 1.000 km |", "|---|---:|---:|---:|---:|---:|"]
+    for i, (d0, k0, naam) in enumerate(grenzen):
+        d1, k1 = (grenzen[i + 1][0], grenzen[i + 1][1]) if i + 1 < len(grenzen) else eind
+        cc = sum(e["cc"] for e in events if d0 <= e["datum"] < d1 or (i + 1 == len(grenzen) and e["datum"] >= d0 and not e["wissel"]))
+        lopend = " *(lopend)*" if i + 1 == len(grenzen) else ""
+        L.append(f"| {d0:%m-%Y} – {d1:%m-%Y}{lopend} | {nl(k0)} | {nl(k1)} | {nl(k1 - k0)} | {cc} cc | "
+                 f"{nl(1000 * cc / (k1 - k0)) if k1 > k0 else '–'} cc |")
+    totaal = sum(e["cc"] for e in events)
+    L.append(f"\nIn totaal **{nl(totaal)} cc** bijgevuld over {nl(eind[1] - fuel[0]['km'])} km, gemiddeld "
+             f"**{nl(1000 * totaal / (eind[1] - fuel[0]['km']))} cc per 1.000 km**. "
+             "Dat is erg laag; fabrikanten noemen meestal pas 0,5 liter per 1.000 km als grens voor normaal olieverbruik. Het werkelijke verbruik is iets hoger, "
+             "omdat het peil bij een olieverversing niet altijd op 100 % stond. Km-standen met ± zijn geschat uit de tankbeurten.")
     return "\n".join(L)
 
 
@@ -595,6 +765,7 @@ def build():
     (OUT / "brandstof.md").write_text(page_brandstof(fuel, costs, budget, pj, kmj))
     for k, _, p, _ in CATS[1:]:
         (OUT / p).write_text(page_cat(k, fuel, costs, budget, pj, kmj, INTRO[k]))
+    (SNIP / "olieverbruik.md").write_text(snippet_olie(fuel, costs))
     (SNIP / "onderhoud-stand.md").write_text(snippet_onderhoud(fuel, costs, budget, pj))
     print(f"Kostenpagina's geschreven ({len(fuel)} tankbeurten, {len(costs)} kostenregels; bron: {bron})")
 

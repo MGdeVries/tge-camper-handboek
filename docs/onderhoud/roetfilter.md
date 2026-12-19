@@ -33,6 +33,12 @@ Je herkent een lopende regeneratie aan een verhoogd stationair toerental (±950�
 !!! tip "Controle via de Core Pro"
     Zodra de CAN-busdata via de Pekaway Core Pro binnenkomt, is "regeneratie actief" een nuttig signaal om op het display te tonen. Dan weet je wanneer je beter even doorrijdt.
 
+## Olieverbruik
+
+Hoeveel olie de motor verbruikt bepaalt hoe snel de as in het roetfilter oploopt. Deze tabel komt automatisch uit de notities bij de onderhoudsregels in Spritmonitor ("Added … cc", met de stand van de peilstok).
+
+--8<-- "olieverbruik.md"
+
 ## Alle uitlezingen
 
 | Datum | Km-stand | Olie-as | Soot calc. | Soot measured | Afstand sinds regeneratie | Verschildruk |
