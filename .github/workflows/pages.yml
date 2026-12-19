@@ -25,14 +25,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "mkdocs<2" mkdocs-material==9.5.39
-      - name: Verbruik uit Spritmonitor
-        run: python scripts/verbruik.py
+      - name: Kosten en verbruik uit Spritmonitor
+        run: python scripts/kosten.py
         env:
           SPRITMONITOR_TOKEN: ${{ secrets.SPRITMONITOR_TOKEN }}
           SPRITMONITOR_APP_ID: ${{ secrets.SPRITMONITOR_APP_ID }}
           SPRITMONITOR_VEHICLE_ID: "1648815"
-      - name: Kostenoverzicht
-        run: python scripts/kosten.py
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:

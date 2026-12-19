@@ -59,6 +59,9 @@ extra:
       link: "#tr-pl"
       lang: pl
 
+extra_css:
+  - stylesheets/grafieken.css
+
 extra_javascript:
   - js/vertaal.js
 
@@ -89,7 +92,6 @@ nav:
   - Start: index.md
   - Voertuig:
       - voertuig/index.md
-      - Verbruik, brandstof en AdBlue: voertuig/verbruik.md
   - Elektra:
       - elektra/index.md
       - Aansluiten op het voertuig: elektra/voertuigaansluiting.md
@@ -118,7 +120,21 @@ nav:
       - locaties/index.md
   - Onderhoud & storingen:
       - onderhoud/index.md
-      - Onderhoudsplan op HVO100: onderhoud/hvo100-onderhoudsplan.md
+      - Onderhoudsschema: onderhoud/schema.md
+      - Jaarplan 2027–2039: onderhoud/jaarplan.md
+      - Roetfilter (DPF): onderhoud/roetfilter.md
+      - HVO100: onderhoud/hvo100.md
+      - Aandrijflijn 4x4 en automaat: onderhoud/aandrijflijn.md
+      - Controles en offertes: onderhoud/controles.md
+      - Woongedeelte: onderhoud/woongedeelte.md
       - Reparatie-informatie: onderhoud/reparatie.md
+  - Kosten:
+      - kosten/index.md
+      - Brandstof + AdBlue: kosten/brandstof.md
+      - Onderhoud: kosten/onderhoud.md
+      - Reparatie: kosten/reparatie.md
+      - Verzekering: kosten/verzekering.md
+      - MRB: kosten/mrb.md
+      - Overig: kosten/overig.md
   - Bronnen:
       - bronnen/index.md

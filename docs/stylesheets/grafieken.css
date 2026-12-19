@@ -1,0 +1,28 @@
+/* Grafieken op de kostenpagina's (inline SVG, gemaakt door scripts/kosten.py) */
+.kchart {
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17;
+  --cb: #c4c4c4; --grid: #e5e5e5; --axis: #666666;
+  margin: 0.8em 0 1.6em;
+}
+[data-md-color-scheme="slate"] .kchart {
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23;
+  --cb: #5a5a5a; --grid: #383838; --axis: #9c9c9c;
+}
+.kchart h4 { margin: 0 0 0.3em; font-size: 0.8rem; }
+.kchart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.kchart .t { font: 11px var(--md-text-font-family, system-ui), sans-serif; fill: var(--axis); }
+.kchart .g { stroke: var(--grid); stroke-width: 1; }
+.kchart .seg { stroke: var(--md-default-bg-color); stroke-width: 2; }
+.kchart .seg:hover { opacity: 0.8; }
+.kchart .c1 { fill: var(--c1); } .kchart .c2 { fill: var(--c2); } .kchart .c3 { fill: var(--c3); }
+.kchart .c4 { fill: var(--c4); } .kchart .c5 { fill: var(--c5); } .kchart .c6 { fill: var(--c6); }
+.kchart .cb { fill: var(--cb); }
+.kleg { display: flex; flex-wrap: wrap; gap: 0.3em 1em; font-size: 0.7rem; margin: 0.2em 0 0.4em; }
+.kleg span::before {
+  content: ""; display: inline-block; width: 0.75em; height: 0.75em; border-radius: 2px;
+  margin-right: 0.35em; vertical-align: -0.05em; background: var(--sw);
+}
+.ktiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin: 0.8em 0 1.2em; }
+.ktiles div { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; padding: 0.5em 0.7em; }
+.ktiles b { display: block; font-size: 1.1rem; }
+.ktiles small { color: var(--md-default-fg-color--light); }
