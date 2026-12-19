@@ -86,6 +86,7 @@ nav:
   - Start: index.md
   - Voertuig:
       - voertuig/index.md
+      - Verbruik, brandstof en AdBlue: voertuig/verbruik.md
   - Elektra:
       - elektra/index.md
       - Aansluiten op het voertuig: elektra/voertuigaansluiting.md

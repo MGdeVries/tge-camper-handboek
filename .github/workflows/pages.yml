@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"   # dagelijks verbruik uit Spritmonitor bijwerken
 
 permissions:
   contents: read
@@ -23,6 +25,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "mkdocs<2" mkdocs-material==9.5.39
+      - name: Verbruik uit Spritmonitor
+        run: python scripts/verbruik.py
+        env:
+          SPRITMONITOR_TOKEN: ${{ secrets.SPRITMONITOR_TOKEN }}
+          SPRITMONITOR_APP_ID: ${{ secrets.SPRITMONITOR_APP_ID }}
+          SPRITMONITOR_VEHICLE_ID: "1648815"
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:
