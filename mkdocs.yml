@@ -114,6 +114,7 @@ nav:
       - locaties/index.md
   - Onderhoud & storingen:
       - onderhoud/index.md
+      - Onderhoudsplan op HVO100: onderhoud/hvo100-onderhoudsplan.md
       - Reparatie-informatie: onderhoud/reparatie.md
   - Bronnen:
       - bronnen/index.md

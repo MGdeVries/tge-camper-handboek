@@ -3,7 +3,9 @@
 Doel: zelfstandig storingen kunnen oplossen, ook ver van een dealer.
 
 ## Onderhoudsintervallen
-*Nog te vullen: voertuig (MAN-schema), verwarming (Autoterm), accu (balans/celspanningen), koelvloeistof, filters.*
+- **Voertuig:** zie [Onderhoudsplan op HVO100](hvo100-onderhoudsplan.md) – intervallen, meerjarenplan, kosten, DPF-log.
+
+*Nog te vullen: verwarming (Autoterm), accu (balans/celspanningen).*
 
 ## Meetpunten na inbouw
 - [ ] Spanningsval startaccu − ↔ Lynx − bij 80A laden < 0,1V
