@@ -164,25 +164,27 @@ Voor reizen naar afgelegen gebieden (bijvoorbeeld de Marokkaanse woestijn):
 
 ---
 
-## 6. Meerjarenplan bij 22.000 km per jaar
+## 6. Jaarplan onderhoud bij 22.000 km per jaar
 
-Startpunt: 36.933 km in december 2026. In jaren zonder extra werk geldt alleen de olieservice (€ 220–300).
+Startpunt: 36.933 km in december 2026. Elk jaar zit er een olieservice in (20.000 km of jaarlijks) en vanaf 2027 een APK. De **begroting** is het midden van de richtprijs en komt terug in de [kostenbegroting](#7-kostenbegroting-begroot-en-gerealiseerd).
 
-| Jaar | Leeftijd | Verwachte km-stand | Werkzaamheden | Richtprijs totaal |
-|---|---|---|---|---|
-| **2027** | 3 jaar | ±59.000 km | olieservice + interieurfilter + **eerste remvloeistof** + **Haldex-olie en zeefje** + eerste **APK** | **€ 550 – 800** |
-| **2028** | 4 jaar | ±81.000 km | grote beurt (**lucht- en brandstoffilter**) + **ATF automaat** | **€ 950 – 1.300** |
-| **2029** | 5 jaar | ±103.000 km | olieservice + remvloeistof + accu's testen (evt. vervangen) + remblokken/-schijven voor controleren + airco | **€ 450 – 1.200** |
-| **2030** | 6 jaar | ±125.000 km | olieservice + **2e Haldex-olie** + **olie hoekoverbrenging en achterdifferentieel** + evt. remmen rondom | **€ 850 – 1.500** |
-| **2031** | 7 jaar | ±147.000 km | grote beurt + remvloeistof + banden vervangen (leeftijd) | **€ 1.400 – 2.300** |
-| **2032** | 8 jaar | ±169.000 km | olieservice + **2e ATF** | **€ 600 – 850** |
-| **2033** | 9 jaar | ±191.000 km | grote beurt + **distributieriem, waterpomp, multiriem en koelvloeistof** + **3e Haldex-olie** + remvloeistof | **€ 1.900 – 2.700** |
-| **2034** | 10 jaar | ±213.000 km | olieservice + **schokdempers en draagarmrubbers** (veroudering) + **gloeibougies** + cardanas controleren | **€ 1.200 – 2.000** |
-| **2036** | 12 jaar | ±257.000 km | grote beurt + **3e ATF** + **2e hoekoverbrenging/differentieel** + **4e Haldex-olie** + **DPF reinigen** (as ±100 %) + wiellagers controleren | **€ 1.700 – 2.600** |
-| **2039** | 15 jaar | ±323.000 km | grote beurt + koelslangen en keerringen controleren + evt. dynamo en startmotor | **€ 900 – 1.800** |
-| **2043** | 19 jaar | ±411.000 km | **2e distributieriem, waterpomp en multiriem** | **€ 1.200 – 1.600** |
+| Jaar | Leeftijd | Verwachte km-stand | Werkzaamheden | Richtprijs | Begroot |
+|---|---|---|---|---|---|
+| **2027** | 3 jaar | ±59.000 km | olieservice + interieurfilter + **eerste remvloeistof** + **Haldex-olie en zeefje** + eerste **APK** | € 550 – 800 | **€ 675** |
+| **2028** | 4 jaar | ±81.000 km | grote beurt (**lucht-, brandstof- en interieurfilter**) + **ATF automaat** + APK | € 950 – 1.300 | **€ 1.125** |
+| **2029** | 5 jaar | ±103.000 km | olieservice + remvloeistof + accu's testen (evt. vervangen) + airco + APK | € 550 – 1.100 | **€ 825** |
+| **2030** | 6 jaar | ±125.000 km | olieservice + **2e Haldex-olie** + **olie hoekoverbrenging en achterdifferentieel** + remblokken/-schijven + APK | € 850 – 1.500 | **€ 1.175** |
+| **2031** | 7 jaar | ±147.000 km | grote beurt + remvloeistof + airco + **4 banden** (leeftijd) + APK | € 1.400 – 2.300 | **€ 1.850** |
+| **2032** | 8 jaar | ±169.000 km | olieservice + **2e ATF** + APK | € 600 – 850 | **€ 725** |
+| **2033** | 9 jaar | ±191.000 km | grote beurt + **distributieriem, waterpomp, multiriem en koelvloeistof** + **3e Haldex-olie** + remvloeistof + airco + APK | € 1.900 – 2.700 | **€ 2.300** |
+| **2034** | 10 jaar | ±213.000 km | olieservice + **schokdempers en draagarmrubbers** + **gloeibougies** + cardanas controleren + APK | € 1.200 – 2.000 | **€ 1.600** |
+| **2035** | 11 jaar | ±235.000 km | olieservice + remvloeistof + airco + **accu's vervangen** + APK | € 500 – 900 | **€ 700** |
+| **2036** | 12 jaar | ±257.000 km | grote beurt + **3e ATF** + **2e hoekoverbrenging/differentieel** + **4e Haldex-olie** + **DPF reinigen** (as ±100 %) + wiellagers controleren + APK | € 1.700 – 2.600 | **€ 2.150** |
+| **2037** | 13 jaar | ±279.000 km | olieservice + remvloeistof + airco + remmen rondom + APK | € 650 – 1.150 | **€ 900** |
+| **2038** | 14 jaar | ±301.000 km | olieservice + **4 banden** (leeftijd) + APK | € 1.000 – 1.500 | **€ 1.260** |
+| **2039** | 15 jaar | ±323.000 km | grote beurt + **5e Haldex-olie** + remvloeistof + airco + koelslangen en keerringen controleren + APK | € 1.100 – 1.900 | **€ 1.500** |
 
-De tussenliggende jaren volgen hetzelfde ritme: olie jaarlijks, remvloeistof om het jaar, Haldex elke 3 jaar, ATF elke 4–5 jaar.
+Daarna loopt het ritme door: ATF in 2040, de **2e distributieriem met waterpomp en multiriem rond 2043** (±411.000 km, € 1.200 – 1.600).
 
 !!! note "Distributieriem eerder doen?"
     Het plan gaat uit van ±200.000 km of 10 jaar. Staat er een lange reis naar afgelegen gebied op het programma rond 2031–2033, dan is het verstandig de riem **vóór vertrek** te laten vervangen, ook al is het interval nog niet bereikt.
@@ -195,7 +197,21 @@ De tussenliggende jaren volgen hetzelfde ritme: olie jaarlijks, remvloeistof om 
 
 ---
 
-## 7. Zelf controleren
+## 7. Kostenbegroting: begroot en gerealiseerd
+
+Alle autokosten per jaar, in vijf categorieën. **Gerealiseerd** komt uit de rekeningen en uit Spritmonitor; brandstof en AdBlue worden bij elke build van de site automatisch bijgewerkt uit de [tankbeurten](../voertuig/verbruik.md).
+
+!!! info "Uitgangspunten begroting (prijspeil 2026, incl. btw)"
+    - **Onderhoud:** het midden van de richtprijs uit het [jaarplan](#6-jaarplan-onderhoud-bij-22000-km-per-jaar), inclusief APK en banden.
+    - **Reparatie:** buffer voor onvoorziene reparaties buiten garantie: € 300 per jaar t/m 2029, € 600 in 2030–2034, € 900 vanaf 2035.
+    - **Verzekering:** huidige premie € 106,23 per maand.
+    - **MRB:** huidige € 211 per kwartaal (tarief bestelauto). Bij inschrijving als kampeerauto verandert de MRB, en vaak ook de verzekering.
+    - **Brandstof + AdBlue:** 22.000 km × 9,4 l/100 km × € 2,50 per liter HVO100 ≈ € 5.170, plus ±€ 30 AdBlue.
+    - Geen inflatiecorrectie. Ombouwkosten van de camper (accessoires) tellen niet mee.
+
+--8<-- "kostenoverzicht.md"
+
+## 8. Zelf controleren
 
 ### Elke maand of voor een lange rit
 - [ ] Oliepeil op de peilstok, op een vlakke ondergrond, warme motor, 5 minuten na afzetten. **Stijgt het oliepeil tussen twee wissels, dan is er brandstof in de olie** (afgebroken regeneraties). Meld dat bij de volgende beurt.
@@ -204,12 +220,12 @@ De tussenliggende jaren volgen hetzelfde ritme: olie jaarlijks, remvloeistof om 
 - [ ] Standkachels 10–15 minuten laten draaien
 
 ### Elk jaar bij de olieservice
-- [ ] DPF-waarden uitlezen en in de log hieronder zetten
+- [ ] DPF-waarden uitlezen en in de log onderaan zetten
 - [ ] Foutcodes uitlezen (OBDLink MX of VAG-diagnose)
 - [ ] Remmen, onderstel, cardanas en lekkages laten meekijken
 - [ ] Differentieelsper testen
 
-## 8. Offerte-checklist voor de grote beurt met distributiewissel
+## 9. Offerte-checklist voor de grote beurt met distributiewissel
 
 Vraag een gespecificeerde offerte aan op chassisnummer:
 
@@ -231,11 +247,9 @@ Vraag een gespecificeerde offerte aan op chassisnummer:
 |---|---|---|---|---|---|---|
 | 12-2026 | 36.933 | 15,34 g (14 %) | 26,14 g (113 %) | 14,69 g | 165 km | 17 hPa (stationair) |
 
-### Uitgevoerd onderhoud
+### Uitgevoerd onderhoud en reparaties
 
-| Datum | Km-stand | Werk | Waar | Kosten |
-|---|---|---|---|---|
-| | | | | |
+Zie de lijst *Gerealiseerde kosten per post* onder [Kostenbegroting](#7-kostenbegroting-begroot-en-gerealiseerd). Bron: `docs/data/kosten.csv`.
 
 ## Bronnen
 - [Volkswagen – XTL-dieselbrandstof en goedgekeurde motoren](https://www.volkswagen.co.uk/en/owners-and-services/my-car/xtl-diesel-fuel.html)
